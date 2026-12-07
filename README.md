@@ -25,11 +25,11 @@ Everything lives under `app/[lang]/`.
 
 - `(app)/` holds the signed-in pages inside the navigation shell: Home, `goals`, `accounts`, `investments`, `debts`. Each page owns its folder and its dictionary key (`goalsPage`, `accountsPage`, `investmentsPage`, `debtsPage`). `(auth)/` holds `login` and `register`.
 - `data.ts`: scopes and API types.
-- `api.ts`: `api<T>(path, { method, body })` unwraps the response envelope and throws `ApiError` (`status`, `message`, `detail`; status `0` means the server was unreachable). A 401 on an authenticated request clears the session, and `SessionGuard` then does a full reload to the login page.
+- `api.ts`: `api<T>(path, { method, body })` unwraps the response envelope and throws `ApiError` (`status`, `message`, `detail`; status `0` means the server was unreachable or did not answer within 30 seconds). A 401 on an authenticated request clears the session, and `SessionGuard` then does a full reload to the login page.
 - Signing in and out are full page loads on purpose: Next keeps visited routes mounted (Cache Components), so this is what drops the previous session's forms and data.
 - `store.ts`: the token and the selected scope in `localStorage` (`useToken`, `useScope`, `writeStored`).
 - `useResource.ts`: `useResource<T>(path)` returns `{ data, error, loading, reload }`; `useScopeData()` adds `scope` and reads `/scopes/{scope}`. `reload` keeps the current data on screen while refetching.
-- `ui.tsx`: `Button`, `Field`, `Select`, `Form`, `Dialog`, `FormDialog`, `ConfirmDelete`, `Notice`, `LoadError`, `Skeleton`. `Form` handles the pending state and turns errors into dictionary text; pass `errors={{ 409: ... }}` to word a status for one screen, or throw `FormError` with a translated message.
+- `ui.tsx`: `Button`, `Field`, `Select`, `Form`, `Dialog`, `FormDialog`, `ConfirmDelete`, `Notice`, `LoadError`, `Skeleton`. `Form` handles the pending state and turns errors into dictionary text. A dialog can still be dismissed with Escape while its request runs, so `onDone` is skipped then and `onSubmit` must do its own `reload()`; pass `errors={{ 409: ... }}` to word a status for one screen, or throw `FormError` with a translated message.
 
 Server `detail` messages are not shown, because they are not translated.
 
