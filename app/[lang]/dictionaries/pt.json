@@ -77,6 +77,34 @@
     "down": "Queda",
     "empty": "Nenhum investimento ainda."
   },
+  "planPanel": {
+    "title": "Plano do mês",
+    "short": "Faltam {amount} por mês",
+    "covered": "Todas as metas recebem o necessário",
+    "summary": "Sobram {surplus} após as despesas; as metas pedem {needed}",
+    "deficit": "As despesas passam a renda em {surplus}; as metas pedem {needed}",
+    "order": "O dinheiro vai primeiro para o prazo mais próximo.",
+    "amount": "{funded} de {needed}",
+    "full": "Valor completo",
+    "late": "{n} de atraso",
+    "onTime": "Valor parcial, ainda no prazo",
+    "nothing": "Não recebe nada",
+    "empty": "Nenhuma meta precisa de dinheiro agora.",
+    "leftOver": "Sobram {amount} por mês."
+  },
+  "flowPanel": {
+    "title": "Fluxo de 30 dias",
+    "covered": "As entradas confirmadas cobrem todas as saídas",
+    "uncovered": "{amount} em saídas sem entrada confirmada que cubra",
+    "period": "Período",
+    "confirmed": "Confirmado",
+    "expected": "Previsto",
+    "out": "Saídas",
+    "overdue": "e vencidos",
+    "total": "Total",
+    "empty": "Nada previsto para os próximos 30 dias.",
+    "action": "Ir para dívidas"
+  },
   "empty": {
     "title": "Nenhuma meta ainda",
     "body": "Uma meta transforma o que sobra em uma distância que você vê diminuir. Adicione uma para ver a trajetória aqui.",
