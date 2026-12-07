@@ -168,8 +168,24 @@
   },
   "investmentsPage": {
     "title": "Investimentos",
-    "emptyTitle": "Ainda em construção",
-    "emptyBody": "A gestão de investimentos ficará aqui. Os valores atuais estão no Início."
+    "add": "Adicionar investimento",
+    "total": "Total",
+    "caption": "Fatia do total e variação nos últimos 12 meses",
+    "name": "Nome",
+    "share": "Fatia",
+    "value": "Valor",
+    "valueField": "Valor atual (R$)",
+    "changeField": "Variação nos últimos 12 meses (%)",
+    "changeHint": "Use o sinal de menos para perda, por exemplo -3,5",
+    "changeInvalid": "Informe a variação como número, por exemplo 8 ou -3,5.",
+    "nameRequired": "Informe um nome.",
+    "decimal": ",",
+    "edit": "Editar",
+    "editNamed": "Editar {name}",
+    "deleteNamed": "Excluir {name}",
+    "flat": "Sem variação",
+    "emptyTitle": "Nenhum investimento ainda",
+    "emptyBody": "Adicione o que você tem, como um fundo, ações ou renda fixa, para ver o total, a divisão e como cada um variou."
   },
   "debtsPage": {
     "title": "Dívidas",

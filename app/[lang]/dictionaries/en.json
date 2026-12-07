@@ -168,8 +168,24 @@
   },
   "investmentsPage": {
     "title": "Investments",
-    "emptyTitle": "Not built yet",
-    "emptyBody": "Managing investments will live here. Current values are on Home."
+    "add": "Add investment",
+    "total": "Total",
+    "caption": "Share of the total and change over the last 12 months",
+    "name": "Name",
+    "share": "Share",
+    "value": "Value",
+    "valueField": "Current value (R$)",
+    "changeField": "Change in the last 12 months (%)",
+    "changeHint": "Use a minus sign for a loss, for example -3.5",
+    "changeInvalid": "Enter the change as a number, for example 8 or -3.5.",
+    "nameRequired": "Enter a name.",
+    "decimal": ".",
+    "edit": "Edit",
+    "editNamed": "Edit {name}",
+    "deleteNamed": "Delete {name}",
+    "flat": "No change",
+    "emptyTitle": "No investments yet",
+    "emptyBody": "Add what you hold, such as a fund, stocks or fixed income, to see the total, how it is split and how each one moved."
   },
   "debtsPage": {
     "title": "Debts",
