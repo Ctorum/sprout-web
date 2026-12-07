@@ -126,7 +126,8 @@
     "hasAccount": "Já tem conta?",
     "toLogin": "Entrar",
     "wrongCredentials": "E-mail ou senha incorretos.",
-    "emailTaken": "Esse e-mail já tem uma conta."
+    "emailTaken": "Esse e-mail já tem uma conta.",
+    "storageBlocked": "Seu navegador está bloqueando o armazenamento do site, então não é possível manter a sessão. Permita-o para este site e tente de novo."
   },
   "form": {
     "save": "Salvar",

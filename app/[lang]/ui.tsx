@@ -122,12 +122,13 @@ export function Form({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     setPending(true);
     setFailure(undefined);
     try {
       await onSubmit(data);
-      onDone?.();
+      if (form.isConnected) onDone?.();
     } catch (error) {
       setFailure({ error });
     }
@@ -144,7 +145,7 @@ export function Form({
       )}
       <div className="mt-2 flex justify-end gap-2">
         {onCancel && (
-          <Button variant="secondary" onClick={onCancel}>
+          <Button variant="secondary" onClick={onCancel} disabled={pending}>
             {dict.form.cancel}
           </Button>
         )}

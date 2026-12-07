@@ -142,6 +142,7 @@ export function Investments({ lang, dict }: { lang: Locale; dict: Dictionary }) 
           await (action?.holding
             ? api(`${base}/${action.holding.id}`, { method: "PATCH", body })
             : api(base, { method: "POST", body }));
+          reload();
         }}
       >
         <Field label={text.name} name="name" defaultValue={action?.holding?.name} maxLength={80} required />
@@ -174,6 +175,7 @@ export function Investments({ lang, dict }: { lang: Locale; dict: Dictionary }) 
         onConfirm={async () => {
           await api(`${base}/${action?.holding?.id}`, { method: "DELETE" });
           deletedId.current = action?.holding?.id;
+          reload();
         }}
       />
     </div>

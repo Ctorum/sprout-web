@@ -5,8 +5,8 @@ import { useEffect } from "react";
 import { api } from "../api";
 import type { Auth } from "../data";
 import type { Dictionary, Locale } from "../dictionaries";
-import { useToken, writeStored } from "../store";
-import { Field, Form } from "../ui";
+import { readStored, useToken, writeStored } from "../store";
+import { Field, Form, FormError } from "../ui";
 
 export function AuthForm({ mode, lang, dict }: { mode: "login" | "register"; lang: Locale; dict: Dictionary }) {
   const token = useToken();
@@ -20,6 +20,7 @@ export function AuthForm({ mode, lang, dict }: { mode: "login" | "register"; lan
   async function submit(data: FormData) {
     const auth = await api<Auth>(`/auth/${mode}`, { method: "POST", body: Object.fromEntries(data) });
     writeStored("token", auth.token);
+    if (readStored("token") !== auth.token) throw new FormError(t.storageBlocked);
   }
 
   return (
