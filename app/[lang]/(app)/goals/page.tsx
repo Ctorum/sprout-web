@@ -1,13 +1,12 @@
-import { getDictionary } from "../../dictionaries";
-import { Notice } from "../../ui";
+import { notFound } from "next/navigation";
+import { lang } from "next/root-params";
+import { getDictionary, hasLocale } from "../../dictionaries";
+import { Goals } from "./Goals";
 
 export default async function GoalsPage() {
-  const { goalsPage: text } = await getDictionary();
+  const locale = await lang();
+  if (!hasLocale(locale)) notFound();
+  const dict = await getDictionary();
 
-  return (
-    <div className="mx-auto max-w-7xl">
-      <h1 className="mb-6 text-2xl font-extrabold tracking-tight">{text.title}</h1>
-      <Notice title={text.emptyTitle} body={text.emptyBody} />
-    </div>
-  );
+  return <Goals lang={locale} dict={dict} />;
 }
