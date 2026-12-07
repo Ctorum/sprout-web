@@ -31,6 +31,11 @@ export function createFormatters(lang: Locale) {
     unit: "month",
     unitDisplay: "long",
   });
+  const days = new Intl.NumberFormat(tag, {
+    style: "unit",
+    unit: "day",
+    unitDisplay: "long",
+  });
   const monthShort = new Intl.DateTimeFormat(tag, { month: "short", timeZone: "UTC" });
   const monthYear = new Intl.DateTimeFormat(tag, {
     month: "long",
@@ -47,6 +52,7 @@ export function createFormatters(lang: Locale) {
     share: (ratio: number) => share.format(ratio),
     change: (pct: number) => change.format(pct / 100),
     months: (n: number) => months.format(n),
+    days: (n: number) => days.format(n),
     monthShort: (d: Date) => monthShort.format(d),
     monthYear: (d: Date) => monthYear.format(d),
     dayRange: (from: string, to: string) =>

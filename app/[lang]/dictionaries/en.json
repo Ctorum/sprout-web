@@ -357,5 +357,24 @@
         "emptyBody": "Add the amounts you plan to invest, with the day you mean to do it."
       }
     }
+  },
+  "cashCyclePanel": {
+    "title": "Cash cycle",
+    "set": "Set payment terms",
+    "edit": "Edit terms",
+    "unset": "Say in how many days customers pay you and in how many you pay suppliers, to see how much cash it takes to bridge the two.",
+    "short": "You pay suppliers {days} before customers pay you.",
+    "covered": "Customers pay you {days} before you pay suppliers, so there is no gap to cover.",
+    "even": "Customers pay you when your suppliers are due, so there is no gap to cover.",
+    "receive": "Customers pay you in",
+    "pay": "You pay suppliers in",
+    "gap": "Gap",
+    "cashNeeded": "Cash needed to cover it",
+    "estimate": "Estimate based on monthly expenses of {amount}.",
+    "noExpenses": "Set your monthly expenses to estimate the cash needed to cover the gap.",
+    "formTitle": "Payment terms",
+    "receivableLabel": "Days until customers pay you",
+    "payableLabel": "Days until you pay suppliers",
+    "daysHint": "Use your usual terms, from 0 to 365 days."
   }
 }

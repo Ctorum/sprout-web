@@ -357,5 +357,24 @@
         "emptyBody": "Registre quanto pretende investir e em que dia."
       }
     }
+  },
+  "cashCyclePanel": {
+    "title": "Ciclo de caixa",
+    "set": "Definir prazos",
+    "edit": "Editar prazos",
+    "unset": "Informe em quantos dias os clientes pagam você e em quantos você paga os fornecedores, para ver quanto caixa é preciso entre um e outro.",
+    "short": "Você paga os fornecedores {days} antes de receber dos clientes.",
+    "covered": "Você recebe dos clientes {days} antes de pagar os fornecedores, então não há intervalo a cobrir.",
+    "even": "Você recebe dos clientes quando vence o pagamento aos fornecedores, então não há intervalo a cobrir.",
+    "receive": "Clientes pagam em",
+    "pay": "Você paga fornecedores em",
+    "gap": "Intervalo",
+    "cashNeeded": "Caixa necessário para cobrir",
+    "estimate": "Estimativa com base em despesas mensais de {amount}.",
+    "noExpenses": "Informe as despesas mensais para estimar o caixa necessário para cobrir o intervalo.",
+    "formTitle": "Prazos de pagamento",
+    "receivableLabel": "Dias até os clientes pagarem",
+    "payableLabel": "Dias até você pagar os fornecedores",
+    "daysHint": "Use seus prazos habituais, de 0 a 365 dias."
   }
 }
