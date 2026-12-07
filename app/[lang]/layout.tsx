@@ -10,7 +10,7 @@ const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
-const themeScript = `try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
+const themeScript = `var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")`;
 
 export async function generateStaticParams() {
   return locales.map((l) => ({ lang: l }));

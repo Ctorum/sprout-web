@@ -6,7 +6,7 @@ import { api, type ApiError } from "../api";
 import type { Auth } from "../data";
 import type { Dictionary, Locale } from "../dictionaries";
 import { createFormatters, fill } from "../format";
-import { useToken, writeStored } from "../store";
+import { readStored, useToken, writeStored } from "../store";
 import { Field, Form, FormError } from "../ui";
 
 export function AuthForm({ mode, lang, dict }: { mode: "login" | "register"; lang: Locale; dict: Dictionary }) {
@@ -29,6 +29,7 @@ export function AuthForm({ mode, lang, dict }: { mode: "login" | "register"; lan
       },
     );
     writeStored("token", auth.token);
+    if (readStored("token") !== auth.token) throw new FormError(t.storageBlocked);
   }
 
   return (

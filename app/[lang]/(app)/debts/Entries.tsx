@@ -401,9 +401,9 @@ function EntryFields({ entry, kind, dict }: { entry?: Entry; kind: Kind; dict: D
         defaultValue={entry?.dueDate}
         required
       />
-      {picked === "credit" && (
+      <div hidden={picked !== "credit"}>
         <Field label={t.confirmedField} name="confirmed" type="checkbox" defaultChecked={entry?.confirmed} />
-      )}
+      </div>
     </>
   );
 }

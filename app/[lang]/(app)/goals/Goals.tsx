@@ -6,6 +6,7 @@ import type { Goal, Member } from "../../data";
 import type { Dictionary, Locale } from "../../dictionaries";
 import { createFormatters, fill, monthDate, type Formatters } from "../../format";
 import { ArrowUpIcon, CheckIcon, ChevronDownIcon, ClockIcon } from "../../Icons";
+import { useScope } from "../../store";
 import { Button, ConfirmDelete, FormDialog, LoadError, Notice, Skeleton } from "../../ui";
 import { useScopeData } from "../../useResource";
 import { Contributions } from "./Contributions";
@@ -15,6 +16,11 @@ import { quiet } from "./styles";
 type Action = { kind: "create" } | { kind: "edit" | "contribute" | "delete"; goal: Goal };
 
 export function Goals({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const scope = useScope();
+  return <ScopeGoals key={scope} lang={lang} dict={dict} />;
+}
+
+function ScopeGoals({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const { scope, data, error, loading, reload } = useScopeData();
   const f = useMemo(() => createFormatters(lang), [lang]);
   const [action, setAction] = useState<Action>();
