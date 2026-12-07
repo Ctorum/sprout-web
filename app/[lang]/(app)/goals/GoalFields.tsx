@@ -12,7 +12,7 @@ export const currentMonth = () => {
 };
 
 const monthInput = { type: "month", pattern: "[0-9]{4}-(0[1-9]|1[0-2])", placeholder: "2026-01", required: true };
-export const amountInput = { type: "number", inputMode: "numeric", min: 1, max: 1e15, step: 1, required: true } as const;
+export const amountInput = { type: "number", inputMode: "numeric", min: 1, max: 999999999999, step: 1, required: true } as const;
 
 export function readGoal(form: FormData, splitError: string) {
   const body = {

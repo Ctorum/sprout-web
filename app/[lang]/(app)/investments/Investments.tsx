@@ -150,7 +150,7 @@ export function Investments({ lang, dict }: { lang: Locale; dict: Dictionary }) 
           name="value"
           type="number"
           min={0}
-          max={Number.MAX_SAFE_INTEGER}
+          max={999999999999}
           step={1}
           inputMode="numeric"
           defaultValue={action?.holding?.value}
