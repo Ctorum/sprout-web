@@ -5,8 +5,10 @@ import { useMemo, useState } from "react";
 import { Chart } from "./Chart";
 import type { Goal, Scope } from "./data";
 import type { Dictionary, Locale } from "./dictionaries";
+import { FlowPanel } from "./FlowPanel";
 import { createFormatters, fill, monthDate, type Formatters } from "./format";
 import { ArrowUpIcon, CheckIcon, ClockIcon } from "./Icons";
+import { PlanPanel } from "./PlanPanel";
 import { Rail } from "./Rail";
 import { LoadError, Notice, Skeleton } from "./ui";
 import { useScopeData } from "./useResource";
@@ -105,6 +107,8 @@ export function Dashboard({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="flex min-w-0 flex-col gap-8">
+          {goals.length > 0 && <PlanPanel scope={scope} dict={dict} f={f} />}
+
           {current ? (
             <FocusPanel
               key={`${scope}-${current.id}-${range}`}
@@ -178,6 +182,8 @@ export function Dashboard({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               </ul>
             </section>
           )}
+
+          <FlowPanel scope={scope} lang={lang} dict={dict} f={f} />
         </div>
 
         <Rail data={data} dict={dict} f={f} />

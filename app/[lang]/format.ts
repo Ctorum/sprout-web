@@ -37,6 +37,7 @@ export function createFormatters(lang: Locale) {
     year: "numeric",
     timeZone: "UTC",
   });
+  const day = new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" });
   const relative = new Intl.RelativeTimeFormat(tag, { numeric: "auto" });
 
   return {
@@ -48,6 +49,10 @@ export function createFormatters(lang: Locale) {
     months: (n: number) => months.format(n),
     monthShort: (d: Date) => monthShort.format(d),
     monthYear: (d: Date) => monthYear.format(d),
+    dayRange: (from: string, to: string) =>
+      from.slice(0, 4) === to.slice(0, 4)
+        ? day.formatRange(new Date(from), new Date(to))
+        : `${day.format(new Date(from))} – ${day.format(new Date(to))}`,
     inDays: (n: number) => relative.format(n, "day"),
   };
 }
