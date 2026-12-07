@@ -77,6 +77,34 @@
     "down": "Down",
     "empty": "No investments yet."
   },
+  "planPanel": {
+    "title": "Monthly plan",
+    "short": "{amount} short each month",
+    "covered": "Every goal is funded this month",
+    "summary": "{surplus} left over after expenses; goals need {needed}",
+    "deficit": "Expenses are {surplus} above income; goals need {needed}",
+    "order": "Money goes to the nearest deadline first.",
+    "amount": "{funded} of {needed}",
+    "full": "Fully funded",
+    "late": "{n} late",
+    "onTime": "Partly funded, still on time",
+    "nothing": "Gets nothing",
+    "empty": "No goal needs money right now.",
+    "leftOver": "{amount} is left over each month."
+  },
+  "flowPanel": {
+    "title": "30-day flow",
+    "covered": "Confirmed income covers everything going out",
+    "uncovered": "{amount} going out is not covered by confirmed income",
+    "period": "Period",
+    "confirmed": "Confirmed",
+    "expected": "Expected",
+    "out": "Out",
+    "overdue": "and overdue",
+    "total": "Total",
+    "empty": "Nothing is scheduled for the next 30 days.",
+    "action": "Go to debts"
+  },
   "empty": {
     "title": "No goals yet",
     "body": "A goal turns spare money into a distance you can watch shrink. Add one to see its trajectory here.",
