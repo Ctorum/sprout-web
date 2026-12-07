@@ -126,7 +126,9 @@
     "hasAccount": "Already have an account?",
     "toLogin": "Log in",
     "wrongCredentials": "Wrong email or password.",
-    "emailTaken": "That email already has an account."
+    "emailTaken": "That email already has an account.",
+    "rateLimited": "Too many login attempts. Wait a while and try again.",
+    "rateLimitedFor": "Too many login attempts. Wait {time} and try again."
   },
   "form": {
     "save": "Save",

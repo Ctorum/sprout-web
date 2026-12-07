@@ -126,7 +126,9 @@
     "hasAccount": "Já tem conta?",
     "toLogin": "Entrar",
     "wrongCredentials": "E-mail ou senha incorretos.",
-    "emailTaken": "Esse e-mail já tem uma conta."
+    "emailTaken": "Esse e-mail já tem uma conta.",
+    "rateLimited": "Muitas tentativas de entrar. Espere um pouco e tente de novo.",
+    "rateLimitedFor": "Muitas tentativas de entrar. Espere {time} e tente de novo."
   },
   "form": {
     "save": "Salvar",
