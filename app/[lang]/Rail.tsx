@@ -14,9 +14,7 @@ export function Rail({
   dict: Dictionary;
   f: Formatters;
 }) {
-  const items = dict.items as Record<string, string>;
-  const flowMax = Math.max(data.income, data.expenses);
-  const upcoming = [...data.upcoming].sort((a, b) => a.inDays - b.inDays);
+  const flowMax = Math.max(data.income, data.expenses, 1);
 
   return (
     <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
@@ -24,21 +22,28 @@ export function Rail({
         <h2 id="upcoming-title" className="text-base font-bold">
           {dict.upcoming.title}
         </h2>
+        {data.upcoming.length === 0 && <p className="mt-3 text-sm text-muted">{dict.upcoming.empty}</p>}
         <ul className="mt-3 flex flex-col">
-          {upcoming.map((entry) => {
+          {data.upcoming.map((entry) => {
             const Icon = kindIcons[entry.kind];
             const incoming = entry.kind === "credit";
+            const overdue = entry.inDays < 0;
             return (
               <li key={entry.id} className="flex items-center gap-3 py-2.5">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-raised text-muted">
+                <span
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-full ${overdue ? "bg-debt-soft text-debt" : "bg-raised text-muted"}`}
+                >
                   <Icon width={16} height={16} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">
                     <span className="sr-only">{dict.upcoming[entry.kind]}: </span>
-                    {items[entry.id]}
+                    {entry.name}
                   </p>
-                  <p className="text-xs text-muted">{f.inDays(entry.inDays)}</p>
+                  <p className={`text-xs ${overdue ? "font-bold text-debt" : "text-muted"}`}>
+                    {overdue && `${dict.upcoming.overdue} · `}
+                    {f.inDays(entry.inDays)}
+                  </p>
                 </div>
                 <p
                   className={`text-sm font-bold tabular-nums ${incoming ? "text-grow" : ""}`}
@@ -74,9 +79,9 @@ export function Rail({
           </h2>
           <p className="text-xs text-muted">{dict.investments.period}</p>
         </div>
+        {data.holdings.length === 0 && <p className="mt-3 text-sm text-muted">{dict.investments.empty}</p>}
         <ul className="mt-3 flex flex-col">
           {data.holdings.map((holding) => {
-            const name = items[holding.id];
             const up = holding.change >= 0;
             const Icon = up ? ArrowUpIcon : ArrowDownIcon;
             return (
@@ -85,9 +90,9 @@ export function Rail({
                   aria-hidden="true"
                   className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-info-soft text-sm font-extrabold text-info"
                 >
-                  {name[0]}
+                  {holding.name.charAt(0)}
                 </span>
-                <p className="min-w-0 flex-1 truncate text-sm font-semibold">{name}</p>
+                <p className="min-w-0 flex-1 truncate text-sm font-semibold">{holding.name}</p>
                 <div className="text-right">
                   <p className="text-sm font-bold tabular-nums">{f.money(holding.value)}</p>
                   <p

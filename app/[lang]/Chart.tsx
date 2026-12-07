@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 type Props = {
   labels: string[];
@@ -19,6 +19,7 @@ export function Chart({ labels, plan, actual, max, compact, ariaLabel, describe,
   const wrap = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(640);
   const [picked, setPicked] = useState<number | null>(null);
+  const gradient = useId();
 
   useEffect(() => {
     const el = wrap.current;
@@ -30,7 +31,7 @@ export function Chart({ labels, plan, actual, max, compact, ariaLabel, describe,
 
   const count = plan.length;
   const last = count - 1;
-  const active = Math.min(picked ?? actual.length - 1, last);
+  const active = Math.max(Math.min(picked ?? actual.length - 1, last), 0);
   const height = width < 480 ? 220 : 280;
   const plotW = Math.max(width - margin.left - margin.right, 1);
   const plotH = height - margin.top - margin.bottom;
@@ -85,7 +86,7 @@ export function Chart({ labels, plan, actual, max, compact, ariaLabel, describe,
       >
         <svg width={width} height={height} className="block" aria-hidden="true">
           <defs>
-            <linearGradient id="saved-fill" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" style={{ stopColor: "var(--grow)", stopOpacity: 0.32 }} />
               <stop offset="1" style={{ stopColor: "var(--grow)", stopOpacity: 0 }} />
             </linearGradient>
@@ -107,7 +108,7 @@ export function Chart({ labels, plan, actual, max, compact, ariaLabel, describe,
           ))}
 
           {labels.map((label, i) =>
-            i % labelEvery === 0 || i === last ? (
+            (i % labelEvery === 0 && last - i >= labelEvery) || i === last ? (
               <text
                 key={i}
                 x={x(i)}
@@ -121,15 +122,19 @@ export function Chart({ labels, plan, actual, max, compact, ariaLabel, describe,
           )}
 
           <path d={path(plan)} fill="none" strokeWidth="2" strokeDasharray="5 5" className="stroke-info" />
-          <path d={areaPath} fill="url(#saved-fill)" />
-          <path
-            d={path(actual)}
-            fill="none"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="stroke-grow"
-          />
+          {actual.length > 0 && (
+            <>
+              <path d={areaPath} fill={`url(#${gradient})`} />
+              <path
+                d={path(actual)}
+                fill="none"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="stroke-grow"
+              />
+            </>
+          )}
 
           <line
             x1={x(active)}
