@@ -134,7 +134,67 @@
   },
   "debtsPage": {
     "title": "Dívidas",
-    "emptyTitle": "Ainda em construção",
-    "emptyBody": "Pagamentos e recebimentos ficarão aqui. O que vence logo está no Início."
+    "add": "Novo lançamento",
+    "filter": "Tipo de lançamento",
+    "overdue": "Vencidos",
+    "soon": "Próximos 30 dias",
+    "later": "Depois",
+    "edit": "Editar",
+    "editTitle": "Editar {name}",
+    "kind": "Tipo",
+    "name": "Nome",
+    "amount": "Valor (R$)",
+    "dueDate": "Vencimento",
+    "confirmedField": "Recebimento confirmado",
+    "confirmed": "Confirmado",
+    "expected": "Previsto",
+    "confirm": "Confirmar",
+    "unconfirm": "Desfazer confirmação",
+    "saved": "{name} salvo",
+    "deleted": "{name} excluído",
+    "reopened": "{name} voltou a ficar em aberto",
+    "confirmedDone": "{name} confirmado",
+    "unconfirmed": "{name} voltou a ser previsto",
+    "kinds": {
+      "debt": {
+        "tab": "Dívidas",
+        "one": "Dívida",
+        "add": "Adicionar dívida",
+        "open": "A pagar",
+        "settle": "Marcar paga",
+        "unsettle": "Reabrir",
+        "done": "{name} marcada como paga",
+        "settled": "Pagas",
+        "clear": "Nada a pagar.",
+        "emptyTitle": "Nenhuma dívida registrada",
+        "emptyBody": "Registre o que você deve, com o vencimento, para ver o que está atrasado e o que vem a seguir."
+      },
+      "credit": {
+        "tab": "Créditos",
+        "one": "Crédito",
+        "add": "Adicionar crédito",
+        "open": "A receber",
+        "settle": "Marcar recebido",
+        "unsettle": "Reabrir",
+        "done": "{name} marcado como recebido",
+        "settled": "Recebidos",
+        "clear": "Nada a receber.",
+        "emptyTitle": "Nenhum crédito registrado",
+        "emptyBody": "Registre o que devem a você e confirme quando puder contar com o dinheiro."
+      },
+      "invest": {
+        "tab": "Aportes",
+        "one": "Aporte",
+        "add": "Adicionar aporte",
+        "open": "A investir",
+        "settle": "Marcar investido",
+        "unsettle": "Reabrir",
+        "done": "{name} marcado como investido",
+        "settled": "Investidos",
+        "clear": "Nenhum aporte pendente.",
+        "emptyTitle": "Nenhum aporte planejado",
+        "emptyBody": "Registre quanto pretende investir e em que dia."
+      }
+    }
   }
 }

@@ -134,7 +134,67 @@
   },
   "debtsPage": {
     "title": "Debts",
-    "emptyTitle": "Not built yet",
-    "emptyBody": "Payments and receipts will live here. What is due soon is on Home."
+    "add": "Add entry",
+    "filter": "Kind of entry",
+    "overdue": "Overdue",
+    "soon": "Next 30 days",
+    "later": "Later",
+    "edit": "Edit",
+    "editTitle": "Edit {name}",
+    "kind": "Kind",
+    "name": "Name",
+    "amount": "Amount (R$)",
+    "dueDate": "Due date",
+    "confirmedField": "Receipt is confirmed",
+    "confirmed": "Confirmed",
+    "expected": "Expected",
+    "confirm": "Mark confirmed",
+    "unconfirm": "Undo confirmation",
+    "saved": "{name} saved",
+    "deleted": "{name} deleted",
+    "reopened": "{name} is open again",
+    "confirmedDone": "{name} marked as confirmed",
+    "unconfirmed": "{name} is back to expected",
+    "kinds": {
+      "debt": {
+        "tab": "Debts",
+        "one": "Debt",
+        "add": "Add debt",
+        "open": "To pay",
+        "settle": "Mark paid",
+        "unsettle": "Mark unpaid",
+        "done": "{name} marked as paid",
+        "settled": "Paid",
+        "clear": "Nothing left to pay.",
+        "emptyTitle": "No debts recorded",
+        "emptyBody": "Add what you owe, with its due date, to see what is late and what comes next."
+      },
+      "credit": {
+        "tab": "Credits",
+        "one": "Credit",
+        "add": "Add credit",
+        "open": "To receive",
+        "settle": "Mark received",
+        "unsettle": "Mark not received",
+        "done": "{name} marked as received",
+        "settled": "Received",
+        "clear": "Nothing left to receive.",
+        "emptyTitle": "No credits recorded",
+        "emptyBody": "Add money you are owed, and mark it confirmed once you can count on it."
+      },
+      "invest": {
+        "tab": "Investing",
+        "one": "Contribution",
+        "add": "Add contribution",
+        "open": "To invest",
+        "settle": "Mark invested",
+        "unsettle": "Mark not invested",
+        "done": "{name} marked as invested",
+        "settled": "Invested",
+        "clear": "No contributions pending.",
+        "emptyTitle": "No contributions planned",
+        "emptyBody": "Add the amounts you plan to invest, with the day you mean to do it."
+      }
+    }
   }
 }
