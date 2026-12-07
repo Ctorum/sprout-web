@@ -14,6 +14,7 @@ export class ApiError extends Error {
     readonly status: number,
     message: string,
     readonly detail?: string,
+    readonly retryAfter?: number,
   ) {
     super(message);
   }
@@ -46,7 +47,12 @@ export async function api<T = void>(
 
   const envelope: Envelope<T> | null = await response.json().catch(() => null);
   if (!response.ok || !envelope?.success) {
-    throw new ApiError(response.status, envelope?.message ?? response.statusText, envelope?.detail);
+    throw new ApiError(
+      response.status,
+      envelope?.message ?? response.statusText,
+      envelope?.detail,
+      Number(response.headers.get("Retry-After")) || undefined,
+    );
   }
   return envelope.data as T;
 }

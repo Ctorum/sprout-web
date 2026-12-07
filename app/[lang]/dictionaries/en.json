@@ -127,7 +127,9 @@
     "toLogin": "Log in",
     "wrongCredentials": "Wrong email or password.",
     "emailTaken": "That email already has an account.",
-    "storageBlocked": "Your browser is blocking site storage, so you cannot stay signed in. Allow it for this site and try again."
+    "storageBlocked": "Your browser is blocking site storage, so you cannot stay signed in. Allow it for this site and try again.",
+    "rateLimited": "Too many login attempts. Wait a while and try again.",
+    "rateLimitedFor": "Too many login attempts. Wait {time} and try again."
   },
   "form": {
     "save": "Save",

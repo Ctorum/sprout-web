@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { api } from "../api";
+import { api, type ApiError } from "../api";
 import type { Auth } from "../data";
 import type { Dictionary, Locale } from "../dictionaries";
+import { createFormatters, fill } from "../format";
 import { readStored, useToken, writeStored } from "../store";
 import { Field, Form, FormError } from "../ui";
 
@@ -18,7 +19,15 @@ export function AuthForm({ mode, lang, dict }: { mode: "login" | "register"; lan
   }, [token, lang]);
 
   async function submit(data: FormData) {
-    const auth = await api<Auth>(`/auth/${mode}`, { method: "POST", body: Object.fromEntries(data) });
+    const auth = await api<Auth>(`/auth/${mode}`, { method: "POST", body: Object.fromEntries(data) }).catch(
+      (error: ApiError) => {
+        if (register || error.status !== 429) throw error;
+        const seconds = error.retryAfter;
+        throw new FormError(
+          seconds ? fill(t.rateLimitedFor, { time: createFormatters(lang).wait(seconds) }) : t.rateLimited,
+        );
+      },
+    );
     writeStored("token", auth.token);
     if (readStored("token") !== auth.token) throw new FormError(t.storageBlocked);
   }
