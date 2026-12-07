@@ -60,6 +60,13 @@ export type Member = {
 
 export type NetWorthPoint = { date: string; value: number };
 
+export type CashCycle = {
+  receivableDays: number;
+  payableDays: number;
+  gapDays: number;
+  cashNeeded: number;
+};
+
 export type ScopeData = {
   netWorth: number;
   netWorthHistory: NetWorthPoint[];
@@ -70,6 +77,7 @@ export type ScopeData = {
   holdings: Holding[];
   accounts: Account[];
   members?: Member[];
+  cashCycle?: CashCycle;
 };
 
 export type Plan = {

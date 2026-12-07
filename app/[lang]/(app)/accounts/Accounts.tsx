@@ -9,6 +9,7 @@ import { CardIcon } from "../../Icons";
 import { Button, FormDialog, LoadError, Select, Skeleton } from "../../ui";
 import { useScope } from "../../store";
 import { useScopeData } from "../../useResource";
+import { CashCycle } from "./CashCycle";
 import { Household } from "./Household";
 import { NetWorth } from "./NetWorth";
 import {
@@ -102,6 +103,7 @@ function Content({
       )}
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="flex min-w-0 flex-col gap-6">
+          {scope === "company" && <CashCycle data={data} {...shared} />}
           <AccountList accounts={data.accounts} {...shared} />
           {scope === "household" && <Household onMembership={onMembership} {...shared} />}
         </div>
