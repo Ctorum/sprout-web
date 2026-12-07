@@ -29,6 +29,11 @@ export type Goal = {
   progress: Progress;
 };
 
+export type Contribution = {
+  month: string;
+  amount: number;
+};
+
 export type Entry = {
   id: string;
   name: string;
