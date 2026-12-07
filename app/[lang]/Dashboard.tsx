@@ -105,7 +105,7 @@ export function Dashboard({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="flex min-w-0 flex-col gap-8">
           {goals.length > 0 && <PlanPanel scope={scope} dict={dict} f={f} />}
 
