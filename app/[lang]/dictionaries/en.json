@@ -126,7 +126,8 @@
     "hasAccount": "Already have an account?",
     "toLogin": "Log in",
     "wrongCredentials": "Wrong email or password.",
-    "emailTaken": "That email already has an account."
+    "emailTaken": "That email already has an account.",
+    "storageBlocked": "Your browser is blocking site storage, so you cannot stay signed in. Allow it for this site and try again."
   },
   "form": {
     "save": "Save",
