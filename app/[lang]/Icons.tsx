@@ -96,3 +96,5 @@ export const LogoutIcon = make(
     <path d="M19 12H9" />
   </>,
 );
+
+export const ChevronDownIcon = make(<path d="m6 9 6 6 6-6" />);

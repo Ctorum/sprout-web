@@ -169,7 +169,7 @@
     "contributeSubmit": "Record",
     "amount": "Amount (R$)",
     "month": "Month",
-    "monthTaken": "That month already has a contribution. Choose another month.",
+    "monthTaken": "That month already has a contribution. To change it, close this and edit it under Contributions.",
     "deadline": "Deadline",
     "passed": "Deadline passed",
     "missing": "Still missing",
@@ -187,7 +187,13 @@
     "perMonth": "{amount} a month",
     "saved": "Goal saved.",
     "contributed": "Contribution recorded.",
-    "deleted": "Goal deleted."
+    "deleted": "Goal deleted.",
+    "contributions": "Contributions",
+    "contributionsOf": "Contributions to {name}",
+    "editContributionTitle": "Edit {month} in {name}",
+    "contributionName": "{amount} from {month}",
+    "contributionSaved": "Contribution updated.",
+    "contributionDeleted": "Contribution deleted."
   },
   "accountsPage": {
     "locale": "en-US",
