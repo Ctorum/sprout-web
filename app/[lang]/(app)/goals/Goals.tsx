@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { api } from "../../api";
 import type { Goal, Member } from "../../data";
 import type { Dictionary, Locale } from "../../dictionaries";
 import { createFormatters, fill, monthDate, type Formatters } from "../../format";
-import { ArrowUpIcon, CheckIcon, ClockIcon } from "../../Icons";
+import { ArrowUpIcon, CheckIcon, ChevronDownIcon, ClockIcon } from "../../Icons";
 import { Button, ConfirmDelete, FormDialog, LoadError, Notice, Skeleton } from "../../ui";
 import { useScopeData } from "../../useResource";
+import { Contributions } from "./Contributions";
 import { ContributionFields, currentMonth, GoalFields, readContribution, readGoal } from "./GoalFields";
+import { quiet } from "./styles";
 
 type Action = { kind: "create" } | { kind: "edit" | "contribute" | "delete"; goal: Goal };
 
@@ -31,11 +33,15 @@ export function Goals({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const goal = action && "goal" in action ? action.goal : undefined;
   const members = data?.members ?? [];
 
+  function changed(message: string) {
+    setAnnouncement(message);
+    reload();
+  }
+
   async function save(path: string, method: "POST" | "PATCH" | "DELETE", done: string, body?: unknown) {
     setAnnouncement("");
     await api(`/scopes/${scope}/goals${path}`, { method, body });
-    setAnnouncement(done);
-    reload();
+    changed(done);
   }
 
   return (
@@ -74,7 +80,16 @@ export function Goals({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       {!!data?.goals.length && (
         <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
           {data.goals.map((g) => (
-            <GoalRow key={g.id} goal={g} members={members} onAction={setAction} dict={dict} f={f} />
+            <GoalRow
+              key={g.id}
+              scope={scope}
+              goal={g}
+              members={members}
+              onAction={setAction}
+              onChange={changed}
+              dict={dict}
+              f={f}
+            />
           ))}
         </ul>
       )}
@@ -230,19 +245,20 @@ function Projection({ goal, dict, f }: { goal: Goal; dict: Dictionary; f: Format
   );
 }
 
-const quiet =
-  "inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-bold text-muted transition-colors duration-150 hover:bg-raised hover:text-fg";
-
 function GoalRow({
+  scope,
   goal,
   members,
   onAction,
+  onChange,
   dict,
   f,
 }: {
+  scope: string;
   goal: Goal;
   members: Member[];
   onAction: (action: Action) => void;
+  onChange: (message: string) => void;
   dict: Dictionary;
   f: Formatters;
 }) {
@@ -251,6 +267,8 @@ function GoalRow({
   const status = statusOf(goal, f, dict);
   const unfinished = progress.saved < goal.target;
   const shares = members.filter((m) => split?.[m.id]);
+  const [open, setOpen] = useState(false);
+  const listId = useId();
 
   return (
     <li className="p-5 sm:p-6">
@@ -306,6 +324,21 @@ function GoalRow({
             {text.contribute}
           </Button>
         )}
+        <button
+          type="button"
+          className={quiet}
+          aria-label={`${text.contributions}: ${name}`}
+          aria-expanded={open}
+          aria-controls={listId}
+          onClick={() => setOpen(!open)}
+        >
+          {text.contributions}
+          <ChevronDownIcon
+            width={16}
+            height={16}
+            className={`ml-1 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+          />
+        </button>
         <div className="ml-auto flex gap-1">
           <button
             type="button"
@@ -324,6 +357,10 @@ function GoalRow({
             {dict.form.delete}
           </button>
         </div>
+      </div>
+
+      <div id={listId} hidden={!open}>
+        {open && <Contributions scope={scope} goal={goal} onChange={onChange} dict={dict} f={f} />}
       </div>
     </li>
   );

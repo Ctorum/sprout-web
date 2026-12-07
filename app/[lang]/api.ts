@@ -21,7 +21,7 @@ export class ApiError extends Error {
 
 export async function api<T = void>(
   path: string,
-  { method = "GET", body }: { method?: "GET" | "POST" | "PATCH" | "DELETE"; body?: unknown } = {},
+  { method = "GET", body }: { method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; body?: unknown } = {},
 ): Promise<T> {
   const token = readStored("token");
   const headers: Record<string, string> = {};

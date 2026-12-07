@@ -169,7 +169,7 @@
     "contributeSubmit": "Registrar",
     "amount": "Valor (R$)",
     "month": "Mês",
-    "monthTaken": "Esse mês já tem um aporte. Escolha outro mês.",
+    "monthTaken": "Esse mês já tem um aporte. Para alterá-lo, feche esta janela e edite-o em Aportes.",
     "deadline": "Prazo",
     "passed": "Prazo vencido",
     "missing": "Ainda faltam",
@@ -187,7 +187,13 @@
     "perMonth": "{amount} por mês",
     "saved": "Meta salva.",
     "contributed": "Aporte registrado.",
-    "deleted": "Meta excluída."
+    "deleted": "Meta excluída.",
+    "contributions": "Aportes",
+    "contributionsOf": "Aportes em {name}",
+    "editContributionTitle": "Editar {month} em {name}",
+    "contributionName": "{amount} de {month}",
+    "contributionSaved": "Aporte atualizado.",
+    "contributionDeleted": "Aporte excluído."
   },
   "accountsPage": {
     "locale": "pt-BR",

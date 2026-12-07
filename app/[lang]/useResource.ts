@@ -7,7 +7,7 @@ import { useScope, useToken } from "./store";
 
 type State<T> = { key: string; data?: T; error?: ApiError };
 
-export function useResource<T>(path: string) {
+export function useResource<T>(path: string, revision?: unknown) {
   const token = useToken();
   const key = `${token} ${path}`;
   const [state, setState] = useState<State<T>>({ key });
@@ -29,7 +29,7 @@ export function useResource<T>(path: string) {
     return () => {
       live = false;
     };
-  }, [key, path, token, version]);
+  }, [key, path, token, version, revision]);
 
   const reload = useCallback(() => {
     setState((last) => ({ key: last.key, data: last.data }));
