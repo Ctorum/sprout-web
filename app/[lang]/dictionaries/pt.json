@@ -9,7 +9,8 @@
     "scopeLabel": "Visualizando",
     "languageLabel": "Idioma",
     "theme": "Tema escuro",
-    "soon": "Em breve"
+    "logout": "Sair",
+    "loading": "Carregando"
   },
   "scopes": {
     "personal": "Solo",
@@ -35,7 +36,11 @@
     "progress": "{saved} de {target}",
     "deadline": "Até {date}",
     "needed": "{amount} por mês mantém o prazo",
-    "done": "Nada a acrescentar"
+    "done": "Nada a acrescentar",
+    "reached": "Alcançada",
+    "overdue": "Atrasada",
+    "notStarted": "Sem aportes",
+    "short": "Ainda faltam {amount}; o prazo era {date}"
   },
   "chart": {
     "label": "Trajetória da meta",
@@ -55,7 +60,9 @@
     "title": "Próximos dias",
     "debt": "Pagamento",
     "credit": "Recebimento",
-    "invest": "Aporte"
+    "invest": "Aporte",
+    "overdue": "Vencido",
+    "empty": "Nada a vencer."
   },
   "cashflow": {
     "title": "Este mês",
@@ -67,43 +74,67 @@
     "title": "Investimentos",
     "period": "Últimos 12 meses",
     "up": "Alta",
-    "down": "Queda"
+    "down": "Queda",
+    "empty": "Nenhum investimento ainda."
   },
   "empty": {
     "title": "Nenhuma meta ainda",
-    "body": "Uma meta transforma o que sobra em uma distância que você vê diminuir. Adicione uma para ver a trajetória aqui."
+    "body": "Uma meta transforma o que sobra em uma distância que você vê diminuir. Adicione uma para ver a trajetória aqui.",
+    "action": "Ir para metas"
   },
-  "items": {
-    "emergency": "Reserva de emergência",
-    "japan": "Viagem ao Japão",
-    "card": "Quitar o cartão",
-    "apartment": "Entrada do apartamento",
-    "familyTrip": "Viagem em família",
-    "homeReserve": "Reserva para reparos",
-    "workingCapital": "Capital de giro",
-    "equipment": "Quitar o equipamento",
-    "renovation": "Reforma da loja",
-    "cardInstallment": "Parcela do cartão",
-    "salary": "Salário",
-    "treasuryTopUp": "Aporte no Tesouro",
-    "internet": "Internet",
-    "friendRepay": "Devolução de um amigo",
-    "rent": "Aluguel",
-    "combinedSalaries": "Salários do casal",
-    "apartmentFund": "Aporte para o apartamento",
-    "school": "Mensalidade escolar",
-    "utilities": "Contas da casa",
-    "payroll": "Folha de pagamento",
-    "clientInvoice": "Fatura de cliente",
-    "taxes": "Impostos",
-    "supplier": "Fornecedor",
-    "equipmentInstallment": "Parcela do equipamento",
-    "treasurySelic": "Tesouro Selic 2029",
-    "treasuryIpca": "Tesouro IPCA+ 2035",
-    "cdb": "CDB 110% CDI",
-    "globalIndex": "Fundo de índice global",
-    "realEstate": "Fundo imobiliário",
-    "cashReserve": "Fundo de caixa",
-    "receivables": "Fundo de recebíveis"
+  "auth": {
+    "loginTitle": "Entrar",
+    "loginIntro": "Veja se suas metas estão no ritmo.",
+    "loginSubmit": "Entrar",
+    "registerTitle": "Crie sua conta",
+    "registerIntro": "Uma conta cobre o seu dinheiro, o da sua casa e o da sua empresa.",
+    "registerSubmit": "Criar conta",
+    "name": "Nome",
+    "email": "E-mail",
+    "password": "Senha",
+    "passwordHint": "Pelo menos 8 caracteres.",
+    "noAccount": "Novo no Sprout?",
+    "toRegister": "Criar uma conta",
+    "hasAccount": "Já tem conta?",
+    "toLogin": "Entrar",
+    "wrongCredentials": "E-mail ou senha incorretos.",
+    "emailTaken": "Esse e-mail já tem uma conta."
+  },
+  "form": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "pending": "Enviando…",
+    "deleteTitle": "Excluir {name}?",
+    "deleteBody": "Não é possível desfazer."
+  },
+  "errors": {
+    "loadTitle": "Não foi possível carregar seus dados",
+    "retry": "Tentar de novo",
+    "network": "Não foi possível acessar o servidor. Verifique a conexão e tente de novo.",
+    "invalid": "Alguns valores não foram aceitos. Confira e tente de novo.",
+    "notFound": "Este item não existe mais.",
+    "conflict": "Isso conflita com algo já salvo.",
+    "generic": "Algo deu errado. Tente de novo."
+  },
+  "goalsPage": {
+    "title": "Metas",
+    "emptyTitle": "Ainda em construção",
+    "emptyBody": "A gestão de metas ficará aqui. Seu progresso está no Início."
+  },
+  "accountsPage": {
+    "title": "Contas",
+    "emptyTitle": "Ainda em construção",
+    "emptyBody": "Suas contas e saldos ficarão aqui."
+  },
+  "investmentsPage": {
+    "title": "Investimentos",
+    "emptyTitle": "Ainda em construção",
+    "emptyBody": "A gestão de investimentos ficará aqui. Os valores atuais estão no Início."
+  },
+  "debtsPage": {
+    "title": "Dívidas",
+    "emptyTitle": "Ainda em construção",
+    "emptyBody": "Pagamentos e recebimentos ficarão aqui. O que vence logo está no Início."
   }
 }

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
-import { Dashboard } from "./Dashboard";
-import { getDictionary, hasLocale } from "./dictionaries";
+import { Dashboard } from "../Dashboard";
+import { getDictionary, hasLocale } from "../dictionaries";
 
 export default async function Home() {
   const locale = await lang();

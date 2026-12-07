@@ -9,7 +9,8 @@
     "scopeLabel": "Viewing",
     "languageLabel": "Language",
     "theme": "Dark theme",
-    "soon": "Soon"
+    "logout": "Log out",
+    "loading": "Loading"
   },
   "scopes": {
     "personal": "Solo",
@@ -35,7 +36,11 @@
     "progress": "{saved} of {target}",
     "deadline": "By {date}",
     "needed": "{amount} a month keeps you on time",
-    "done": "Nothing left to add"
+    "done": "Nothing left to add",
+    "reached": "Reached",
+    "overdue": "Overdue",
+    "notStarted": "No savings yet",
+    "short": "{amount} still missing; the deadline was {date}"
   },
   "chart": {
     "label": "Goal trajectory",
@@ -55,7 +60,9 @@
     "title": "Coming up",
     "debt": "Payment",
     "credit": "Receipt",
-    "invest": "Contribution"
+    "invest": "Contribution",
+    "overdue": "Overdue",
+    "empty": "Nothing due."
   },
   "cashflow": {
     "title": "This month",
@@ -67,43 +74,67 @@
     "title": "Investments",
     "period": "Last 12 months",
     "up": "Up",
-    "down": "Down"
+    "down": "Down",
+    "empty": "No investments yet."
   },
   "empty": {
     "title": "No goals yet",
-    "body": "A goal turns spare money into a distance you can watch shrink. Add one to see its trajectory here."
+    "body": "A goal turns spare money into a distance you can watch shrink. Add one to see its trajectory here.",
+    "action": "Go to goals"
   },
-  "items": {
-    "emergency": "Emergency fund",
-    "japan": "Trip to Japan",
-    "card": "Pay off the credit card",
-    "apartment": "Apartment down payment",
-    "familyTrip": "Family trip",
-    "homeReserve": "Home repairs reserve",
-    "workingCapital": "Working capital",
-    "equipment": "Equipment loan payoff",
-    "renovation": "Store renovation",
-    "cardInstallment": "Card installment",
-    "salary": "Salary",
-    "treasuryTopUp": "Treasury top-up",
-    "internet": "Internet",
-    "friendRepay": "Repayment from a friend",
-    "rent": "Rent",
-    "combinedSalaries": "Combined salaries",
-    "apartmentFund": "Apartment fund deposit",
-    "school": "School fees",
-    "utilities": "Utilities",
-    "payroll": "Payroll",
-    "clientInvoice": "Client invoice",
-    "taxes": "Taxes",
-    "supplier": "Supplier payment",
-    "equipmentInstallment": "Equipment installment",
-    "treasurySelic": "Treasury Selic 2029",
-    "treasuryIpca": "Treasury IPCA+ 2035",
-    "cdb": "CDB 110% CDI",
-    "globalIndex": "Global index fund",
-    "realEstate": "Real estate fund",
-    "cashReserve": "Cash reserve fund",
-    "receivables": "Receivables fund"
+  "auth": {
+    "loginTitle": "Log in",
+    "loginIntro": "See whether your goals are on track.",
+    "loginSubmit": "Log in",
+    "registerTitle": "Create your account",
+    "registerIntro": "One account covers your own money, your household's and your company's.",
+    "registerSubmit": "Create account",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "noAccount": "New to Sprout?",
+    "toRegister": "Create an account",
+    "hasAccount": "Already have an account?",
+    "toLogin": "Log in",
+    "wrongCredentials": "Wrong email or password.",
+    "emailTaken": "That email already has an account."
+  },
+  "form": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "pending": "Working…",
+    "deleteTitle": "Delete {name}?",
+    "deleteBody": "This cannot be undone."
+  },
+  "errors": {
+    "loadTitle": "Could not load your data",
+    "retry": "Try again",
+    "network": "The server could not be reached. Check your connection and try again.",
+    "invalid": "Some values were not accepted. Check them and try again.",
+    "notFound": "This item no longer exists.",
+    "conflict": "This conflicts with something already saved.",
+    "generic": "Something went wrong. Try again."
+  },
+  "goalsPage": {
+    "title": "Goals",
+    "emptyTitle": "Not built yet",
+    "emptyBody": "Managing goals will live here. Your progress is on Home."
+  },
+  "accountsPage": {
+    "title": "Accounts",
+    "emptyTitle": "Not built yet",
+    "emptyBody": "Your accounts and balances will live here."
+  },
+  "investmentsPage": {
+    "title": "Investments",
+    "emptyTitle": "Not built yet",
+    "emptyBody": "Managing investments will live here. Current values are on Home."
+  },
+  "debtsPage": {
+    "title": "Debts",
+    "emptyTitle": "Not built yet",
+    "emptyBody": "Payments and receipts will live here. What is due soon is on Home."
   }
 }

@@ -15,6 +15,7 @@
   --info-soft: oklch(0.93 0.035 285);
   --debt: oklch(0.5 0.16 28);
   --debt-soft: oklch(0.94 0.03 28);
+  --scrim: oklch(0.23 0.045 265 / 0.45);
 }
 
 :root[data-theme="dark"] {
@@ -32,6 +33,7 @@
   --info-soft: oklch(0.3 0.06 285);
   --debt: oklch(0.78 0.13 28);
   --debt-soft: oklch(0.32 0.06 28);
+  --scrim: oklch(0.1 0.025 265 / 0.7);
 }
 
 @theme inline {
@@ -48,6 +50,7 @@
   --color-info-soft: var(--info-soft);
   --color-debt: var(--debt);
   --color-debt-soft: var(--debt-soft);
+  --color-scrim: var(--scrim);
   --font-sans: var(--font-sans-face);
 }
 
@@ -56,6 +59,12 @@ body {
   color: var(--fg);
   font-family: var(--font-sans), system-ui, sans-serif;
   font-kerning: normal;
+  caret-color: var(--grow);
+}
+
+::selection {
+  background: var(--info-soft);
+  color: var(--fg);
 }
 
 :focus-visible {

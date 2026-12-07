@@ -52,6 +52,11 @@ export function createFormatters(lang: Locale) {
   };
 }
 
+export function monthDate(month: string, offset = 0) {
+  const [year, index] = month.split("-").map(Number);
+  return new Date(Date.UTC(year, index - 1 + offset, 1));
+}
+
 export type Formatters = ReturnType<typeof createFormatters>;
 
 export const fill = (template: string, values: Record<string, string>) =>

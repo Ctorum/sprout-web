@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
 import "../globals.css";
 import { getDictionary, hasLocale, locales } from "./dictionaries";
-import { Shell } from "./Shell";
 
 const sans = Plus_Jakarta_Sans({
   variable: "--font-sans-face",
@@ -43,9 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         >
           {dict.shell.skip}
         </a>
-        <Shell lang={locale} dict={dict}>
-          {children}
-        </Shell>
+        {children}
       </body>
     </html>
   );
